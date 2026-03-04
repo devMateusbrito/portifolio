@@ -24,11 +24,11 @@
 
     <!-- Cabeçalho -->
     <main id="inicio" class="cabecalho">
-        
-            <img src="imagens/mateus.jpg" alt="Foto Mateus Brito" class="foto-perfil">
-            <h1>Mateus Brito</h1>
-            <p class="cabecalho-sub-titulo">Desenvolvedor Front-End</p>
-    
+
+        <img src="imagens/mateus.jpg" alt="Foto Mateus Brito" class="foto-perfil">
+        <h1>Mateus Brito</h1>
+        <p class="cabecalho-sub-titulo">Desenvolvedor Front-End</p>
+
     </main>
 
     <!-- Sobre -->
@@ -49,63 +49,61 @@
         </div>
     </section>
 
-   <!-- Projetos -->
-<section id="projetos" class="projetos">
-    <h2 class="projetos-titulo">Meus Projetos</h2>
+    <!-- Projetos -->
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
 
-    <div class="projetos-caixa">
+        <div class="projetos-caixa">
 
-        <!-- Card 1 -->
-        <div class="projeto-card">
-            <img src="imagens/mario-jamp.jpg" alt="Projeto Mario Jump" class="projetos-imagens">
-
-            <div class="caixa-textos-projetos">
-                <h3 class="info-projetos">Mario Jump</h3>
-                <p class="paragrafo-projetos">
-                    Jogo inspirado no Mario, desenvolvido com HTML, CSS e JavaScript,
-                    focado em lógica e eventos.
-                </p>
+            <!-- Card 1 -->
+            <div class="projeto-card">
+                <img src="imagens/mario-jamp.jpg" alt="Projeto Mario Jump" class="projetos-imagens">
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">Mario Jump</h3>
+                    <p class="paragrafo-projetos">
+                        Jogo inspirado no Mario, desenvolvido com HTML, CSS e JavaScript,
+                        focado em lógica e eventos.
+                    </p>
+                </div>
             </div>
-        </div>
 
-        <!-- Card 2 -->
-        <div class="projeto-card">
-            <img src="imagens/foto1.png" alt="Projeto Annabella modelo" class="projetos-imagens">
+            <!-- Card 2 -->
+            <div class="projeto-card">
+                <img src="imagens/foto1.png" alt="Projeto Annabella modelo" class="projetos-imagens">
 
-            <div class="caixa-textos-projetos">
-                <h3 class="info-projetos">AnnaBella-Modelo</h3>
-                <p class="paragrafo-projetos">
-                    Anabella Modelo é um site criado para apresentar modelos e seus trabalhos
-                    de forma clara e bonita. Aqui, cada modelo pode mostrar suas fotos, estilo e informações
-                    de maneira organizada. O projeto facilita o contato entre modelos, agências e
-                    profissionais da moda.
-                </p>
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">AnnaBella-Modelo</h3>
+                    <p class="paragrafo-projetos">
+                        Anabella Modelo é um site criado para apresentar modelos e seus trabalhos
+                        de forma clara e bonita. Aqui, cada modelo pode mostrar suas fotos, estilo e informações
+                        de maneira organizada. O projeto facilita o contato entre modelos, agências e
+                        profissionais da moda.
+                    </p>
+                </div>
             </div>
-        </div>
 
-        <!-- Card 3 -->
-        <div class="projeto-card">
-            <img src="imagens/imagem2.jpg" alt="Projeto TecBlog" class="projetos-imagens">
+            <!-- Card 3 -->
+            <div class="projeto-card">
+                <img src="imagens/imagem2.jpg" alt="Projeto TecBlog" class="projetos-imagens">
 
-            <div class="caixa-textos-projetos">
-                <h3 class="info-projetos">TecBlog</h3>
-                <p class="paragrafo-projetos">
-                    Blog de tecnologia criado para compartilhar novidades, análises e tendências
-                    do mundo tech de forma clara e acessível — desenvolvimento, IA, gadgets, segurança,
-                    e muito mais.
-                </p>
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">TecBlog</h3>
+                    <p class="paragrafo-projetos">
+                        Blog de tecnologia criado para compartilhar novidades, análises e tendências
+                        do mundo tech de forma clara e acessível — desenvolvimento, IA, gadgets, segurança,
+                        e muito mais.
+                    </p>
+                </div>
             </div>
-        </div>
 
-    </div>
-</section>
+        </div>
+    </section>
     </section>
 
-<section id="contatos" class="contatos">
+   <section id="contatos" class="contatos">
     <h2 class="contatos-titulos">Entre em Contato</h2>
 
-    <form class="formulario-contato" id="formulario">
-        
+    <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
         <div class="grupo-form">
             <input placeholder="Nome" class="campo-form" id="nome">
         </div>
@@ -113,14 +111,25 @@
         <div class="grupo-form">
             <textarea class="campo-form" placeholder="Digite sua Mensagem" rows="4" id="mensagem"></textarea>
         </div>
-<button type="submit" class="botao-form">Enviar WhatsApp</button>
+
+        <button type="submit" class="botao-form">Enviar WhatsApp</button>
     </form>
 </section>
 
 <script>
+    function enviarWhats(event) {
+        event.preventDefault(); 
 
+        const nome = document.getElementById('nome').value;
+        const mensagem = document.getElementById('mensagem').value;
+        const telefone = '5511966929126';
 
+        const texto = `Olá! Me chamo ${nome}. ${mensagem}`;
+        const msgFormatada = encodeURIComponent(texto);
+
+        
+        const url = `https://wa.me/${telefone}?text=${msgFormatada}`;
+
+        window.open(url, '_blank');
+    }
 </script>
-
-</body>
-</html>
